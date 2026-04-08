@@ -36,6 +36,12 @@ struct ContentView: View {
                 .monospacedDigit()
                 .contentTransition(.numericText())
 
+            // 進捗バー
+            ProgressView(value: progress)
+                .tint(.blue)
+                .animation(.easeInOut(duration: 0.2), value: progress)
+
+
             // 設定コントロール（停止中のみ変更可能）
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
@@ -82,11 +88,6 @@ struct ContentView: View {
                 .buttonStyle(.bordered)
                 .disabled(isRunning == false && remaining == totalSeconds)
             }
-
-            // 進捗バー
-            ProgressView(value: progress)
-                .tint(.blue)
-                .animation(.easeInOut(duration: 0.2), value: progress)
 
             Spacer(minLength: 0)
         }
